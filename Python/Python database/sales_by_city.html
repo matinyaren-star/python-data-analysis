@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "strokeWidth": 0}}, "data": {"name": "data-49184bfa7aa8df97d58291545bb1ee6b"}, "mark": {"type": "bar", "cornerRadiusTopLeft": 3, "cornerRadiusTopRight": 3}, "encoding": {"color": {"field": "city", "legend": null, "scale": {"scheme": "tableau10"}, "type": "nominal"}, "tooltip": [{"field": "city", "title": "City", "type": "nominal"}, {"field": "total_sales", "format": ",.2f", "title": "Total Sales (\u20ac)", "type": "quantitative"}], "x": {"axis": {"labelAngle": 0}, "field": "city", "sort": "-y", "title": "City", "type": "nominal"}, "y": {"field": "total_sales", "title": "Total Sales (\u20ac)", "type": "quantitative"}}, "height": 350, "title": {"text": "Total Sales by City", "anchor": "start", "fontSize": 16, "subtitle": ["Data retrieved from Parquet files using in-memory DuckDB"]}, "width": 500, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-49184bfa7aa8df97d58291545bb1ee6b": [{"city": "Eindhoven", "total_sales": 37971.25}, {"city": "Helmond", "total_sales": 26287.649999999998}, {"city": "Veghel", "total_sales": 26017.399999999998}, {"city": "Erp", "total_sales": 13387.65}, {"city": "Laarbeek", "total_sales": 13208.7}, {"city": "Waalre", "total_sales": 9907.55}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>
